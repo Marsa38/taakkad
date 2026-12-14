@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تأكد | افحص الرسالة قبل ما تتصرف</title>
+<meta name="claude:search" content="أداة عربية مجانية لفحص رسائل الاحتيال والروابط المشبوهة. يلصق المستخدم الرسالة فيظهر مستوى الخطورة (آمن أو مشكوك أو خطر) مع الأسباب والنصيحة، وتوجد قراءة صوتية وتكبير للخط ووضع فاتح وداكن. تصميم داكن بنفسجي مع كرة أرضية متحركة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b24;--panel:#1d1338;--line:#3a2a66;--text:#f4f0ff;--muted:#b9acd9;--accent:#a67cff;--ok:#2fd18b;--warn:#ffb020;--bad:#ff4d5e;--fs:1.15rem;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2ff;--panel:#fff;--line:#d9ccf5;--text:#1b1233;--muted:#5a4b80;--accent:#6a35d6;--ok:#0b8a56;--warn:#a86400;--bad:#c7192d}}
+:root[data-theme="light"]{--bg:#f6f2ff;--panel:#fff;--line:#d9ccf5;--text:#1b1233;--muted:#5a4b80;--accent:#6a35d6;--ok:#0b8a56;--warn:#a86400;--bad:#c7192d}
+:root[data-theme="dark"]{--bg:#120b24;--panel:#1d1338;--line:#3a2a66;--text:#f4f0ff;--muted:#b9acd9;--accent:#a67cff;--ok:#2fd18b;--warn:#ffb020;--bad:#ff4d5e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Tahoma,sans-serif;font-size:var(--fs);line-height:1.8}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;position:relative;z-index:2;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.6rem}
+.brand small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.2}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.tools button:hover{border-color:var(--accent)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:32px 20px 64px}
+#globe{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.18}
+.hero>div{position:relative;z-index:1;max-width:760px;margin:0 auto}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.3;margin:12px 0;font-weight:800}
+.hero p{color:var(--text);font-weight:800;font-size:1.2em;margin:0 0 24px}.hero label{display:block;text-align:start;color:var(--text);font-weight:800;font-size:1.1em;margin-bottom:8px}
+textarea{width:100%;min-height:170px;background:var(--panel);color:var(--text);border:3px solid var(--line);border-radius:18px;padding:16px;font:inherit;resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none}
+.go{margin-top:14px;width:100%;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:1.3rem;cursor:pointer;min-height:56px}
+:root[data-theme="dark"] .go,:root:not([data-theme]) .go{color:#120b24}
+.go:hover{filter:brightness(1.1)}
+main{max-width:760px;margin:-24px auto 0;padding:0 20px 60px;position:relative;z-index:2}
+#result{display:none;background:var(--panel);border:4px solid var(--line);border-radius:24px;padding:24px;margin-bottom:24px}
+#result.show{display:block}
+#result.safe{border-color:var(--ok)}#result.mid{border-color:var(--warn)}#result.bad{border-color:var(--bad)}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gauge{position:relative;width:130px;height:130px;flex:none}
+.gauge svg{transform:rotate(-90deg)}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem}
+.verdict{font-size:clamp(2rem,7vw,3rem);font-weight:800;line-height:1.2}
+.safe .verdict{color:var(--ok)}.mid .verdict{color:var(--warn)}.bad .verdict{color:var(--bad)}
+.sub{color:var(--muted);font-size:1rem}
+h2{font-size:1.3rem;margin:22px 0 8px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:10px 14px;margin:6px 0;border-radius:12px;background:color-mix(in srgb,var(--line) 45%,transparent);border-inline-start:6px solid var(--accent)}
+.bad li.r{border-inline-start-color:var(--bad)}.mid li.r{border-inline-start-color:var(--warn)}
+li.a{border-inline-start-color:var(--ok)}
+.listen{margin-top:18px;background:transparent;color:var(--text);border:2px solid var(--accent);border-radius:14px;padding:10px 18px;font:inherit;cursor:pointer;min-height:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px}
+.card h3{margin:0 0 4px;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
+@media (prefers-reduced-motion:reduce){#globe{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="شعار تأكد">
+      <path d="M32 3 56 12v20c0 15-10 25-24 29C18 57 8 47 8 32V12z" fill="#0b8a56"/>
+      <path d="M32 8 51 15v17c0 12-8 20-19 24C21 52 13 44 13 32V15z" fill="#6a35d6"/>
+      <path d="M22 33l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>تأكد<small>للأمن السيبراني · المملكة العربية السعودية</small></span>
+  </div>
+  <div class="tools" role="toolbar" aria-label="أدوات الوصول">
+    <button id="bigger" aria-label="تكبير الخط">أ+ تكبير</button>
+    <button id="smaller" aria-label="تصغير الخط">أ− تصغير</button>
+    <button id="theme" aria-label="تبديل الوضع الفاتح والداكن">فاتح / داكن</button>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div>
+    <h1>وصلتك رسالة مريبة؟<br>تأكد قبل ما تضغط</h1>
+    <p>الصق الرسالة هنا، ونقول لك بكلام بسيط إذا كانت آمنة أو احتيال.</p>
+    <label for="msg" class="sub">الصق الرسالة أو الرابط:</label>
+    <textarea id="msg" placeholder="مثال: سيتم إيقاف حسابك خلال ساعة، أرسل رمز التحقق..."></textarea>
+    <button class="go" id="check">افحص الرسالة</button>
+  </div>
+</section>
+
+<main>
+  <section id="result" aria-live="polite" tabindex="-1">
+    <div class="top">
+      <div class="gauge">
+        <svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="56" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="arc" cx="65" cy="65" r="56" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/></svg>
+        <b id="score">0</b>
+      </div>
+      <div><div class="verdict" id="verdict"></div><div class="sub" id="vsub"></div></div>
+    </div>
+    <div id="reasonsBox"><h2>ليش؟</h2><ul id="reasons"></ul></div>
+    <h2>وش أسوي؟</h2><ul id="advice"></ul>
+    <button class="listen" id="listen">🔊 اسمع النتيجة</button>
+  </section>
+
+  <h2>قريباً</h2>
+  <div class="cards">
+    <div class="card"><h3>لغة الإشارة</h3><p>مترجم يشرح لك النتيجة بلغة الإشارة السعودية.</p></div>
+    <div class="card"><h3>قراءة صوتية كاملة</h3><p>لمن لا يرى الشاشة: الصفحة كلها تُقرأ بصوت واضح.</p></div>
+    <div class="card"><h3>فحص الأرقام</h3><p>اعرف هل الرقم المتصل مبلّغ عنه.</p></div>
+  </div>
+</main>
+<footer>أداة مساعدة وليست حكماً نهائياً. للبلاغ تواصل مع الجهات الرسمية.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- الفحص (نفس منطق النسخة البايثون) ----------
+const norm=t=>t.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
+const RULES=[
+ ["يطلب رمز التحقق أو بيانات سرية",40,["رمز التحقق","otp","كلمة المرور","الرقم السري","رقم البطاقة","cvv","الرمز السري"]],
+ ["أسلوب استعجال وتهديد",20,["خلال ساعة","خلال 24 ساعة","سيتم إيقاف","سيتم تعليق","سيتم حظر","آخر فرصة","فوراً","عاجل"]],
+ ["جائزة أو مبلغ مجاني",20,["ربحت","مبروك","جائزة","استرداد","مبلغ مستحق"]],
+ ["يذكر جهة رسمية وقد يكون انتحالاً",10,["أبشر","نفاذ","توكلنا","ناجز","البنك","الراجحي","الأهلي","stc","وزارة","الداخلية"]],
+ ["يطلب منك الضغط أو تحديث بياناتك",10,["اضغط","انقر","حدّث بياناتك","حدث بياناتك"]]];
+const OFFICIAL=["absher.sa","moi.gov.sa","nafath.sa","tawakkalna.sa","najiz.sa","alrajhibank.com.sa","alahli.com","stc.com.sa","spl.com.sa","sama.gov.sa"];
+const SHORT=["bit.ly","tinyurl.com","t.co","cutt.ly","rb.gy","is.gd"];
+const BADTLD=["xyz","top","click","link","icu","cfd","online","site"];
+const URLRE=/(?:https?:\/\/|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|xyz|top|link|click|icu|site|online|sa)\b\S*/gi;
+function sim(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+ for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return 100*(1-d[m][n]/Math.max(m,n));}
+function host(u){if(!/^https?:/i.test(u))u="http://"+u;try{return new URL(u).hostname.toLowerCase().replace(/^www\./,"")}catch(e){return""}}
+function checkUrl(u){const h=host(u);let s=0,r=[],fake=false;
+ if(OFFICIAL.some(d=>h===d||h.endsWith("."+d)))return{s:0,r,fake,h};
+ const toks=h.split(/[.\-]/);
+ for(const d of OFFICIAL){const b=d.split(".")[0];
+  if(toks.some(t=>t===b||(t.length>=4&&sim(t,b)>=80))){s+=50;fake=true;r.push("الرابط ("+h+") يقلّد موقعاً رسمياً ("+d+")");break}}
+ if(SHORT.includes(h)){s+=15;r.push("رابط مختصر يخفي الوجهة الحقيقية")}
+ if(BADTLD.includes(h.split(".").pop())){s+=15;r.push("امتداد موقع يستخدمه المحتالون كثيراً")}
+ if(/(^|\.)xn--/.test(h)){s+=25;r.push("اسم الموقع فيه حروف مموّهة")}
+ if(/^[\d.]+$/.test(h)){s+=20;r.push("الرابط رقم وليس اسم موقع")}
+ if((h.match(/-/g)||[]).length>=2){s+=10;r.push("اسم الموقع فيه شرطات كثيرة")}
+ return{s,r,fake,h};}
+function analyze(text){const t=norm(text);let score=0,reasons=[],sens=false,fake=false;
+ for(const[re,w,words]of RULES){if(words.some(x=>t.includes(norm(x)))){score+=w;reasons.push(re);if(w===40)sens=true}}
+ for(const u of (text.match(URLRE)||[])){const c=checkUrl(u);score+=c.s;reasons.push(...c.r);if(c.fake)fake=true}
+ if(sens&&fake)score=Math.max(score,90);
+ score=Math.min(score,100);
+ return{score,reasons,level:score>=60?"bad":score>=30?"mid":"safe"};}
+const INFO={
+ bad:{w:"خطر",sub:"هذي الرسالة غالباً احتيال",adv:["لا تضغط على أي رابط","لا ترسل أي رمز أو رقم سري لأحد","احذف الرسالة وبلّغ الجهة الرسمية من تطبيقها"],ic:"⛔"},
+ mid:{w:"مشكوك فيها",sub:"فيها علامات تستدعي الحذر",adv:["لا تضغط على الرابط","تأكد من الجهة عن طريق تطبيقها أو رقمها الرسمي"],ic:"⚠️"},
+ safe:{w:"آمنة",sub:"ما لقينا علامات احتيال واضحة",adv:["ابقَ حذراً، ولا تشارك رموز التحقق مع أي أحد"],ic:"✅"}};
+let spoken="";
+function show(){const text=msg.value.trim();if(!text)return msg.focus();
+ const a=analyze(text),i=INFO[a.level];
+ result.className="show "+a.level;
+ verdict.textContent=i.ic+" "+i.w;vsub.textContent=i.sub;
+ score.textContent=a.score;
+ arc.style.color=getComputedStyle(result).borderColor;
+ arc.style.strokeDashoffset=352-352*a.score/100;
+ reasonsBox.style.display=a.reasons.length?"block":"none";
+ reasons.innerHTML=a.reasons.map(x=>'<li class="r">'+x.replace(/</g,"&lt;")+"</li>").join("");
+ advice.innerHTML=i.adv.map(x=>'<li class="a">'+x+"</li>").join("");
+ spoken="النتيجة: "+i.w+". "+(a.reasons.length?"الأسباب: "+a.reasons.join("، ")+". ":"")+"ماذا تفعل: "+i.adv.join("، ");
+ result.scrollIntoView({behavior:"smooth",block:"start"});result.focus({preventScroll:true});}
+check.onclick=show;
+listen.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken);u.lang="ar-SA";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+// ---------- أدوات الوصول ----------
+const root=document.documentElement;let size=1.15;
+function setSize(v){size=Math.min(1.7,Math.max(.95,v));root.style.setProperty("--fs",size+"rem");try{localStorage.setItem("fs",size)}catch(e){}}
+bigger.onclick=()=>setSize(size+.15);smaller.onclick=()=>setSize(size-.15);
+theme.onclick=()=>{const dark=getComputedStyle(root).getPropertyValue("--bg").trim()==="#120b24";
+ root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("th",root.dataset.theme)}catch(e){}paintGlobe()};
+try{const f=parseFloat(localStorage.getItem("fs"));if(f)setSize(f);const th=localStorage.getItem("th");if(th)root.dataset.theme=th}catch(e){}
+// ---------- الكرة الأرضية ----------
+let mat;function paintGlobe(){if(mat)mat.color.set(getComputedStyle(root).getPropertyValue("--accent").trim())}
+(function(){if(!window.THREE||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const cv=document.getElementById("globe"),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),
+ sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,50);cam.position.z=2.6;
+ mat=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.5});paintGlobe();
+ const g=new THREE.Mesh(new THREE.SphereGeometry(1.2,36,36),mat);sc.add(g);
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ addEventListener("resize",size);size();
+ (function loop(){g.rotation.y+=.003;g.rotation.x+=.001;r.render(sc,cam);requestAnimationFrame(loop)})();})();
+</script>
+</body>
+</html>
